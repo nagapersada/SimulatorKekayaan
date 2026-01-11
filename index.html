@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulator Kekayaan - DV TEAM</title>
+    <style>
+        :root {
+            --primary: #00d2ff;
+            --secondary: #3a7bd5;
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+            --text: #e2e8f0;
+            --gold: #fbbf24;
+            --accent: #00e676;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            max-width: 500px;
+            width: 100%;
+            border: 1px solid #334155;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 10px;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 1.5rem;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: #94a3b8;
+        }
+
+        /* Styling Slider */
+        input[type=range] {
+            width: 100%;
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: var(--primary);
+            cursor: pointer;
+            margin-top: -8px;
+            box-shadow: 0 0 10px var(--primary);
+        }
+
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: #475569;
+            border-radius: 2px;
+        }
+
+        .value-display {
+            font-size: 1.2rem;
+            color: var(--gold);
+            font-weight: bold;
+            text-align: right;
+            margin-top: 5px;
+        }
+
+        .result-box {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 30px;
+            box-shadow: 0 0 20px rgba(0, 210, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .result-title {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 5px;
+        }
+
+        .total-amount {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #fff;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            margin: 0;
+        }
+
+        .vip-badge {
+            background: rgba(0,0,0,0.3);
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            font-weight: bold;
+        }
+
+        .dream-reward {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            text-align: center;
+        }
+
+        .emoji-reward {
+            font-size: 4rem;
+            display: block;
+            margin-bottom: 10px;
+            animation: bounce 2s infinite;
+        }
+
+        .reward-text {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-10px);}
+            60% {transform: translateY(-5px);}
+        }
+
+        .note {
+            font-size: 0.75rem;
+            color: #64748b;
+            text-align: center;
+            margin-top: 20px;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Simulator Kekayaan</h2>
+        <div class="subtitle">Strategi Compounding & Duplikasi Tim</div>
+
+        <div class="input-group">
+            <label>Modal Awal Anda (IDR)</label>
+            <input type="range" id="modal" min="1750000" max="16500000" step="250000" value="1750000">
+            <div class="value-display" id="modal-val">Rp 1.750.000</div>
+        </div>
+
+        <div class="input-group">
+            <label>Target Ajak Teman (Per Bulan)</label>
+            <input type="range" id="mitra" min="5" max="30" step="1" value="5">
+            <div class="value-display" id="mitra-val">5 Orang/Bln</div>
+        </div>
+
+        <div class="input-group">
+            <label>Durasi Compounding (Bulan)</label>
+            <input type="range" id="durasi" min="1" max="12" step="1" value="3">
+            <div class="value-display" id="durasi-val">3 Bulan (90 Hari)</div>
+        </div>
+
+        <div class="result-box">
+            <div class="result-title">Estimasi Total Aset (Saldo)</div>
+            <div class="total-amount" id="total">Rp 0</div>
+            <div class="vip-badge" id="vip-rank">STARTER</div>
+            
+            <div class="dream-reward" id="reward-section">
+                <span class="emoji-reward">🌱</span>
+                <span class="reward-text">Mulai Membangun</span>
+            </div>
+        </div>
+
+        <div class="note">
+            *Simulasi menggunakan kurs est. Rp 17.500/$1. Asumsi profit trading harian ~1.7%, Bonus Reff 5%, Generasi 2%, dan Bonus Kenaikan VIP langsung di-compound.
+        </div>
+    </div>
+
+    <script>
+        // --- KONFIGURASI MESIN LOGIKA ---
+        const RATE_IDR = 17500; // Asumsi 1.750.000 = $100
+        const DAILY_TRADING_GROWTH = 0.017; // 1% modal, 2x trx, profit 0.85% (Total daily ~1.7%)
+        
+        // Bonus Networking
+        const REFF_DIRECT_PCT = 0.05; // 5%
+        const REFF_INDIRECT_PCT = 0.02; // 2%
+        
+        // Faktor Duplikasi (Setiap member membawa X orang per hari secara organik)
+        // Jika duplikasi 5, kita asumsikan pertumbuhan tim eksponensial lambat
+        const DUPLICATION_FACTOR = 0.035; 
+
+        // Tabel VIP (Sesuai Request)
+        const VIP_DATA = [
+            { level: 1, min: 5, bonus: 50 },
+            { level: 2, min: 31, bonus: 100 },
+            { level: 3, min: 101, bonus: 200 },
+            { level: 4, min: 201, bonus: 400 },
+            { level: 5, min: 351, bonus: 600 },
+            { level: 6, min: 501, bonus: 1000 },
+            { level: 7, min: 901, bonus: 2000 },
+            { level: 8, min: 1601, bonus: 3000 },
+            { level: 9, min: 3501, bonus: 5000 }
+        ];
+
+        // Elemen DOM
+        const modalSlider = document.getElementById('modal');
+        const mitraSlider = document.getElementById('mitra');
+        const durasiSlider = document.getElementById('durasi');
+        
+        const modalVal = document.getElementById('modal-val');
+        const mitraVal = document.getElementById('mitra-val');
+        const durasiVal = document.getElementById('durasi-val');
+        
+        const totalDisplay = document.getElementById('total');
+        const vipRankDisplay = document.getElementById('vip-rank');
+        const emojiReward = document.querySelector('.emoji-reward');
+        const rewardText = document.querySelector('.reward-text');
+
+        function formatRupiah(angka) {
+            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(angka);
+        }
+
+        function calculate() {
+            // Ambil Nilai Input
+            let modalIDR = parseInt(modalSlider.value);
+            let targetRecruitPerMonth = parseInt(mitraSlider.value);
+            let durationMonths = parseInt(durasiSlider.value);
+            let totalDays = durationMonths * 30;
+
+            // Update Teks Slider
+            modalVal.innerText = formatRupiah(modalIDR);
+            mitraVal.innerText = targetRecruitPerMonth + " Orang/Bln";
+            durasiVal.innerText = durationMonths + " Bulan (" + totalDays + " Hari)";
+
+            // --- MULAI PERHITUNGAN SIMULASI ---
+            
+            // Konversi Modal ke USD
+            let balanceUSD = modalIDR / RATE_IDR; 
+            
+            let totalTeam = 0;
+            let currentVIPLevel = 0;
+            
+            // Hitung rekrut harian (misal 30/bln = 1/hari)
+            let dailyRecruitRate = targetRecruitPerMonth / 30; 
+            let recruitCounter = 0; // Penampung pecahan orang
+
+            // Loop Hari demi Hari
+            for (let day = 1; day <= totalDays; day++) {
+                
+                // 1. Trading Profit (Compound)
+                // Profit masuk ke balance dan besoknya ikut di-tradingkan
+                balanceUSD += balanceUSD * DAILY_TRADING_GROWTH;
+
+                // 2. Rekrutmen Pribadi (Direct)
+                recruitCounter += dailyRecruitRate;
+                if (recruitCounter >= 1) {
+                    let newMembers = Math.floor(recruitCounter);
+                    totalTeam += newMembers;
+                    // Bonus Refferal 5% dari deposit member baru (Asumsi member baru depo minimal $100)
+                    balanceUSD += (newMembers * 100 * REFF_DIRECT_PCT);
+                    recruitCounter -= newMembers;
+                }
+
+                // 3. Duplikasi Tim (Indirect)
+                // Tim yang sudah ada mulai berkembang
+                let newIndirect = Math.floor(totalTeam * DUPLICATION_FACTOR);
+                if (newIndirect > 0) {
+                    totalTeam += newIndirect;
+                    // Bonus Generasi 2%
+                    balanceUSD += (newIndirect * 100 * REFF_INDIRECT_PCT);
+                }
+
+                // 4. Cek Kenaikan VIP & Bonus
+                for (let v of VIP_DATA) {
+                    // Cek syarat jumlah member
+                    if (totalTeam >= v.min) {
+                        // Jika level ini lebih tinggi dari level sekarang
+                        if (v.level > currentVIPLevel) {
+                            balanceUSD += v.bonus; // Bonus masuk saldo compound
+                            currentVIPLevel = v.level;
+                        }
+                    }
+                }
+            }
+
+            // Hasil Akhir
+            let finalIDR = balanceUSD * RATE_IDR;
+            
+            totalDisplay.innerText = formatRupiah(finalIDR);
+            vipRankDisplay.innerText = currentVIPLevel === 0 ? "MEMBER" : "VIP " + currentVIPLevel;
+
+            updateReward(finalIDR);
+        }
+
+        function updateReward(amount) {
+            let emoji = "🌱";
+            let text = "Belajar Mengelola Aset";
+
+            if (amount > 2000000000) { // 2 Milyar
+                emoji = "🏰";
+                text = "Freedom Finansial & Rumah Mewah";
+            } else if (amount > 1000000000) { // 1 Milyar
+                emoji = "🏎️";
+                text = "Mobil Sport Impian";
+            } else if (amount > 500000000) { // 500 Juta
+                emoji = "🏠";
+                text = "Beli Rumah Cash Keras";
+            } else if (amount > 250000000) { // 250 Juta
+                emoji = "🚙";
+                text = "Mobil Pajero/Fortuner Lunas";
+            } else if (amount > 100000000) { // 100 Juta
+                emoji = "🕋";
+                text = "Ibadah Haji Plus / Umroh VIP";
+            } else if (amount > 50000000) { // 50 Juta
+                emoji = "🏍️";
+                text = "Motor Sport 250cc";
+            } else if (amount > 25000000) { // 25 Juta
+                emoji = "💻";
+                text = "Laptop & Gadget Premium";
+            } else if (amount > 10000000) { // 10 Juta
+                emoji = "🛒";
+                text = "Belanja Bulanan Aman";
+            } else if (amount > 5000000) { // 5 Juta
+                emoji = "☕";
+                text = "Dana Cadangan Aman";
+            }
+
+            emojiReward.innerText = emoji;
+            rewardText.innerText = text;
+        }
+
+        // Event Listeners
+        modalSlider.addEventListener('input', calculate);
+        mitraSlider.addEventListener('input', calculate);
+        durasiSlider.addEventListener('input', calculate);
+
+        // Jalankan saat load
+        calculate();
+
+    </script>
+</body>
+</html>
